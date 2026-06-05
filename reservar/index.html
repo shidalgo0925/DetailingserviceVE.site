@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reserva o cotización — Detailing Services VE</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"] },
+            colors: { ink: "#070709", graphite: "#18181b" },
+            boxShadow: { glow: "0 0 32px rgba(250, 204, 21, 0.12)" },
+          },
+        },
+      };
+    </script>
+    <script src="../assets/js/site-config.js"></script>
+    <script src="../assets/js/service-slugs.js"></script>
+  </head>
+  <body class="min-h-screen bg-ink text-zinc-100 antialiased font-sans">
+    <header class="border-b border-white/5 bg-ink/90 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <a href="../index.html#hero" class="text-sm font-semibold text-zinc-300 transition hover:text-white">← Volver al inicio</a>
+        <span class="text-xs font-medium uppercase tracking-widest text-yellow-500/90">Reserva</span>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <div id="api-banner" class="mb-8 hidden rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+        <strong class="block text-amber-200">API no configurada.</strong>
+        Tus datos se enviarán por WhatsApp hasta que conectes <code class="rounded bg-black/30 px-1">apiBaseUrl</code> en
+        <code class="rounded bg-black/30 px-1">assets/js/site-config.js</code>.
+      </div>
+
+      <h1 class="text-3xl font-extrabold text-white sm:text-4xl">Solicitud en línea</h1>
+      <p id="service-intro" class="mt-3 text-lg text-zinc-400"></p>
+
+      <form id="form-booking" class="mt-10 space-y-8" novalidate>
+        <input type="hidden" name="service_slug" id="field-slug" value="" />
+        <input type="hidden" name="intent" id="field-intent" value="booking" />
+
+        <div class="space-y-4 rounded-2xl border border-white/10 bg-zinc-900/40 p-6">
+          <h2 class="text-sm font-bold uppercase tracking-widest text-zinc-500">Tus datos</h2>
+          <div>
+            <label class="mb-1 block text-sm text-zinc-400" for="full_name">Nombre completo *</label>
+            <input
+              id="full_name"
+              name="full_name"
+              required
+              autocomplete="name"
+              class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white placeholder:text-zinc-600 focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+              placeholder="Nombre y apellido"
+            />
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-sm text-zinc-400" for="phone">Teléfono (WhatsApp) *</label>
+              <input
+                id="phone"
+                name="phone"
+                required
+                inputmode="tel"
+                autocomplete="tel"
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white placeholder:text-zinc-600 focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+                placeholder="+507 6000-0000"
+              />
+            </div>
+            <div>
+              <label class="mb-1 block text-sm text-zinc-400" for="email">Email *</label>
+              <input
+                id="email"
+                name="email"
+                required
+                type="email"
+                autocomplete="email"
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white placeholder:text-zinc-600 focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+                placeholder="correo@ejemplo.com"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4 rounded-2xl border border-white/10 bg-zinc-900/40 p-6">
+          <h2 class="text-sm font-bold uppercase tracking-widest text-zinc-500">Vehículo</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-sm text-zinc-400" for="v_brand">Marca *</label>
+              <input
+                id="v_brand"
+                name="vehicle_brand"
+                required
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+              />
+            </div>
+            <div>
+              <label class="mb-1 block text-sm text-zinc-400" for="v_model">Modelo *</label>
+              <input
+                id="v_model"
+                name="vehicle_model"
+                required
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+              />
+            </div>
+            <div>
+              <label class="mb-1 block text-sm text-zinc-400" for="v_year">Año *</label>
+              <input
+                id="v_year"
+                name="vehicle_year"
+                required
+                type="number"
+                min="1990"
+                max="2030"
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+              />
+            </div>
+            <div>
+              <label class="mb-1 block text-sm text-zinc-400" for="v_color">Color *</label>
+              <input
+                id="v_color"
+                name="vehicle_color"
+                required
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="mb-1 block text-sm text-zinc-400" for="v_plate">Placa (opcional)</label>
+              <input
+                id="v_plate"
+                name="vehicle_plate"
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4 rounded-2xl border border-white/10 bg-zinc-900/40 p-6">
+          <h2 class="text-sm font-bold uppercase tracking-widest text-zinc-500">Preferencia de cita</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-sm text-zinc-400" for="appt_date">Fecha deseada *</label>
+              <input
+                id="appt_date"
+                name="appointment_date"
+                required
+                type="date"
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+              />
+            </div>
+            <div>
+              <label class="mb-1 block text-sm text-zinc-400" for="appt_time">Hora deseada</label>
+              <input
+                id="appt_time"
+                name="appointment_time"
+                type="time"
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+              />
+            </div>
+          </div>
+          <div>
+            <label class="mb-1 block text-sm text-zinc-400" for="notes">Observaciones</label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="3"
+              class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white placeholder:text-zinc-600 focus:border-yellow-500/50 focus:outline-none focus:ring-1 focus:ring-yellow-500/40"
+              placeholder="Detalles adicionales, disponibilidad, etc."
+            ></textarea>
+          </div>
+        </div>
+
+        <p id="form-error" class="hidden rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200"></p>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <button
+            type="submit"
+            id="btn-submit"
+            class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-yellow-400 px-8 py-3 text-base font-bold text-ink shadow-glow transition hover:bg-yellow-300 disabled:opacity-50"
+          >
+            Enviar solicitud
+          </button>
+          <a
+            href="#"
+            id="link-wa-fallback"
+            class="text-center text-sm font-medium text-yellow-400/90 underline-offset-2 hover:underline sm:text-right"
+            >Prefiero escribir por WhatsApp</a
+          >
+        </div>
+      </form>
+    </main>
+
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const slugParam = params.get("service") || "";
+        const flowOverride = params.get("flow");
+        const resolved = window.resolveServiceFromSlug(slugParam);
+        let flow = resolved.flow;
+        if (flowOverride === "book" || flowOverride === "quote") flow = flowOverride;
+
+        const slugEl = document.getElementById("field-slug");
+        const intentEl = document.getElementById("field-intent");
+        const intro = document.getElementById("service-intro");
+        slugEl.value = resolved.slug;
+        intentEl.value = flow === "quote" ? "quote" : "booking";
+
+        const modeLabel =
+          flow === "quote"
+            ? "Solicitud de evaluación / cotización"
+            : "Reserva (pendiente de confirmación del taller)";
+        intro.innerHTML =
+          '<span class="text-yellow-400">' +
+          resolved.label.replace(/</g, "") +
+          '</span> · <span class="text-zinc-500">' +
+          modeLabel +
+          "</span>";
+
+        if (!window.SITE.apiBaseUrl) {
+          document.getElementById("api-banner").classList.remove("hidden");
+        }
+
+        const dateInput = document.getElementById("appt_date");
+        const today = new Date().toISOString().slice(0, 10);
+        dateInput.min = today;
+        dateInput.value = today;
+        document.getElementById("v_year").max = String(new Date().getFullYear() + 1);
+
+        document.getElementById("link-wa-fallback").href = window.waUrl(
+          "Hola, quiero información sobre " + resolved.label
+        );
+
+        function normalizePhone(p) {
+          const d = (p || "").replace(/\D/g, "");
+          return d;
+        }
+
+        function buildPayload() {
+          const phone = normalizePhone(document.getElementById("phone").value);
+          const timeVal = document.getElementById("appt_time").value;
+          return {
+            full_name: document.getElementById("full_name").value.trim(),
+            phone: phone,
+            email: document.getElementById("email").value.trim(),
+            service_slug: slugEl.value,
+            appointment_date: document.getElementById("appt_date").value,
+            appointment_time: timeVal || null,
+            vehicle: {
+              brand: document.getElementById("v_brand").value.trim(),
+              model: document.getElementById("v_model").value.trim(),
+              year: String(document.getElementById("v_year").value),
+              color: document.getElementById("v_color").value.trim(),
+              plate: document.getElementById("v_plate").value.trim() || null,
+            },
+            notes: document.getElementById("notes").value.trim(),
+            source: window.SITE.source,
+            intent: intentEl.value,
+          };
+        }
+
+        function buildWaMessage(data) {
+          const v = data.vehicle;
+          return (
+            "Hola, acabo de enviar una solicitud desde la web:\n\n" +
+            "Servicio: " +
+            resolved.label +
+            "\n" +
+            "Nombre: " +
+            data.full_name +
+            "\n" +
+            "Tel: " +
+            data.phone +
+            "\n" +
+            "Email: " +
+            data.email +
+            "\n" +
+            "Vehículo: " +
+            v.brand +
+            " " +
+            v.model +
+            " " +
+            v.year +
+            " " +
+            v.color +
+            "\n" +
+            "Fecha deseada: " +
+            data.appointment_date +
+            (data.appointment_time ? " " + data.appointment_time : "") +
+            "\n\n" +
+            (data.notes ? "Notas: " + data.notes + "\n\n" : "") +
+            "Quedo atento."
+          );
+        }
+
+        function saveResult(extra) {
+          sessionStorage.setItem(
+            "dsve_booking_result",
+            JSON.stringify(
+              Object.assign(
+                {
+                  serviceLabel: resolved.label,
+                  serviceSlug: resolved.slug,
+                  flow: flow,
+                },
+                extra
+              )
+            )
+          );
+        }
+
+        document.getElementById("form-booking").addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const err = document.getElementById("form-error");
+          err.classList.add("hidden");
+          const btn = document.getElementById("btn-submit");
+          const data = buildPayload();
+
+          if (data.full_name.length < 2) {
+            err.textContent = "Indica tu nombre completo.";
+            err.classList.remove("hidden");
+            return;
+          }
+          if (data.phone.length < 8) {
+            err.textContent = "Indica un teléfono válido (incluye código de país).";
+            err.classList.remove("hidden");
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+            err.textContent = "Indica un email válido.";
+            err.classList.remove("hidden");
+            return;
+          }
+
+          const endpoints = window.apiEndpoints();
+          const url = flow === "quote" ? endpoints.quote : endpoints.book;
+
+          btn.disabled = true;
+
+          if (!url) {
+            saveResult({ ok: true, via: "whatsapp", payload: data });
+            try {
+              window.open(window.waUrl(buildWaMessage(data)), "_blank", "noopener,noreferrer");
+            } catch (_) {}
+            window.location.href = "gracias.html";
+            return;
+          }
+
+          try {
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify(data),
+            });
+            const text = await res.text();
+            let body = null;
+            try {
+              body = text ? JSON.parse(text) : null;
+            } catch (_) {}
+            if (!res.ok) {
+              throw new Error((body && body.message) || text || "Error " + res.status);
+            }
+            saveResult({ ok: true, via: "api", response: body, payload: data });
+            window.location.href = "gracias.html";
+          } catch (x) {
+            err.textContent =
+              "No pudimos enviar a la plataforma: " +
+              (x && x.message ? x.message : x) +
+              ". Puedes reintentar o usar WhatsApp.";
+            err.classList.remove("hidden");
+            const wa = window.waUrl(buildWaMessage(data));
+            document.getElementById("link-wa-fallback").href = wa;
+            btn.disabled = false;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
